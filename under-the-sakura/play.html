@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Play · Durru Isayeva</title><link rel="stylesheet" href="styles.css"><script defer src="data.js"></script><script defer src="site.js"></script><script defer src="world.js"></script><script defer src="game.js"></script></head>
+<body data-page="play"><header id="site-header"></header><main id="main">
+<section class="wrap play">
+  <div class="play-heading"><div><p class="eyebrow">✿ UNDER THE SAKURA</p><h1>The Garden</h1></div><button class="button ghost" id="journal">Garden Journal <span id="stamp-count">0/3</span></button></div>
+  <div class="mode-row" aria-label="Exploration mode"><button id="roam" aria-pressed="true">Free Roam</button><button id="tour" aria-pressed="false">Guided Tour</button></div>
+  <div class="game-layout">
+    <div class="viewport" id="viewport" tabindex="0" aria-label="Garden game. Use arrow keys or WASD to walk and Enter to interact.">
+      <canvas width="640" height="390" id="garden" aria-hidden="true"></canvas>
+      <div class="map-label"><span>✿</span> <span id="position-label">Sakura Courtyard</span></div>
+      <button class="button primary cue" id="cue" hidden>Interact <span aria-hidden="true">↵</span></button>
+    </div>
+    <aside class="game-sidebar">
+      <label for="stop-select">Garden stops</label><select id="stop-select"></select>
+      <div id="tour-panel" hidden>
+        <div class="scroll-guide" id="scroll-guide" tabindex="0" aria-label="Scroll to travel between garden stops"></div>
+        <button class="button primary" id="read-stop">Open this stop</button>
+        <div class="step-buttons"><button id="previous">← Previous</button><button id="next">Next →</button></div>
+      </div>
+      <div id="roam-panel">
+        <p class="game-help">Walk with WASD or arrow keys. Press Enter near a landmark.</p>
+        <div class="touch-controls">
+          <div class="dpad" aria-label="Direction controls">
+            <button data-dir="up" aria-label="Walk up">▲</button><button data-dir="left" aria-label="Walk left">◀</button><button data-dir="down" aria-label="Walk down">▼</button><button data-dir="right" aria-label="Walk right">▶</button>
+          </div>
+          <button id="touch-interact" class="button primary" disabled>Interact</button>
+        </div>
+      </div>
+      <p id="garden-status" class="game-help" role="status"></p>
+    </aside>
+  </div>
+</section>
+<dialog id="game-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="close-dialog" aria-label="Close panel">×</button><div id="dialog-content"></div></dialog></main><footer id="site-footer"></footer></body></html>
