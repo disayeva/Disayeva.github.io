@@ -1,37 +1,34 @@
-# Durru Isayeva
+# Durru Isayeva · Under the Sakura
 
-A BSIT portfolio for Durru Isayeva, Class of 2030, featuring the original spring-garden game Under the Sakura. The site runs on plain HTML, CSS, JavaScript, and Canvas, with bundled artwork and no build step, external font request, or audio.
+A static, accessible portfolio and garden game built with separate HTML, CSS, and vanilla JavaScript files. The garden is drawn in Canvas and reuses the portfolio's editable project data from `data.js`.
 
 ## Preview
 
-1. Unzip the source package and open the `under-the-sakura` folder.
-2. For a quick preview, open `index.html` in a browser. To reliably test journal persistence across pages, serve the folder over HTTP.
-3. In a terminal inside the folder, run `python3 -m http.server 8000` and visit [localhost:8000](http://localhost:8000/).
+From the repository root, run:
 
-In Free Roam, use WASD, arrow keys, or the direction pad. Interact at a landmark with Enter or the Interact button. Escape closes panels. In Guided Tour, scroll the Garden Stops list to walk forward or backward, or use the selector and Previous/Next buttons. Use **Open this stop** to view the activity or introduction. The journal saves three possible stamps in the current browser. Direct project pages are always available from Projects.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-## Edit portfolio content
+Open [http://localhost:8000/under-the-sakura/](http://localhost:8000/under-the-sakura/) for the portfolio, or [http://localhost:8000/under-the-sakura/garden.html](http://localhost:8000/under-the-sakura/garden.html) for the game.
 
-- Edit `data.js` for the biography, project details, illustrations, captions, video links, and repository URL. The same entries feed home previews, project pages, and the garden panels.
-- `team` is the documented description of what the team made. `contribution` is Durru’s documented contribution. List confirmed tools or programming languages in `tools`. Empty fields stay out of the published layout.
-- Put approved images in `assets/`. For an approved lead photo, set `art` and `caption`. Add gallery records of the form `{ src: "assets/photo.jpg", alt: "What appears in the image", caption: "Project context" }`.
-- Add the public repository URL to `portfolio.repository` to activate the GitHub footer link.
-- The three current lead visuals are original illustrations. The Hour of Code and EV3 Robotics entries include the team descriptions, Durru’s roles, and YouTube and Vimeo links from the supplied Team 46 reports. The Logic Gates team description, individual role, tools, and video are pending documentation. Project photos can be added through the gallery records.
-- `world.js` defines the original pixel-art map, sprite, landmarks, and walkable paths. `game.js` handles navigation, activities, dialogue, and journal progress.
+## Play
 
-## Publish with GitHub Pages
+- Use **Free Roam** with arrow keys, **WASD**, or the on-screen direction buttons. Walk near a garden stop to reveal its interaction cue.
+- Choose **Guided Tour** to travel by scrolling, the stop selector, or **Previous** and **Next**.
+- Open a stop to read the project details and try its activity: explore all four AND-gate inputs, sequence the paper boat, or use **Start** and **Reset** on the EV3 track.
+- Earned journal stamps persist in this browser. Project detail pages link directly to their matching garden stop.
+- The soundtrack is optional and starts only when you press Play. Reduced-motion preferences are respected.
+- The bridge remains walkable across the pond; the pond and surrounding garden retain their collision boundaries.
 
-1. Create an empty **public** repository in Durru’s GitHub account. Add its URL to `data.js`. Keep all five HTML files and their companion files at the repository root.
-2. Track and commit real source changes. Push the main branch to the GitHub repository.
-3. Open **Settings → Pages → Build and deployment**. Select **Deploy from a branch**, then **main** and **/ (root)**, and save. The Pages settings show the live URL once deployment finishes.
-4. Open the deployed site on a phone and desktop. Test all project links and open the EV3 video in a normal browser. Journal progress is local to the deployed site’s origin.
+## Edit the portfolio
 
-## Assignment checklist
+- `data.js` is the shared source for the biography, education, achievements, coursework skills, spoken languages, projects, tools, artwork, and video links. `../js/config.js` is the single source for the Starlight Path beacon content and the programming languages and Beyond the code entries rendered on About.
+- `site.js` renders Home, About, Projects, and project detail pages from that data. Project details and garden stop panels share the team descriptions, individual contributions, tools, and available video links.
+- `world.js` draws the garden and defines its paths and pond/bridge collision. `game.js` handles Free Roam, Guided Tour, activities, and saved stamps. `soundtrack.js` controls the optional audio.
+- `assets/sakura.jpg` is the original garden artwork; `assets/logic.jpg`, `assets/code.jpg`, and `assets/ev3.jpg` are project illustrations. The supplied coursework photographs are `assets/logic-coursework.png`, `assets/code-coursework.png`, and `assets/ev3-coursework.jpg`, referenced by each project's `gallery` data.
+- `play.html` remains available as the separate legacy ADA Escape game; the portfolio's **Play** navigation opens Under the Sakura.
 
-- [ ] **Public GitHub Pages URL.** Add the published URL here once the deployment is live.
-- [ ] **Public repository with real development commits.** Add the repository URL here and verify the commit history is public.
-- [ ] **Full AI development chat exported as Markdown.** Export the complete conversation from the chat client, save it as `AI-DEVELOPMENT-CHAT.md`, and include it with the assignment submission as required.
+## Publish
 
-## Verification
-
-The site was tested in Chrome at 375 px and 1440 px. Checks covered the title screen, keyboard and touch movement, pond collision, forward and reverse tour scrolling, reduced-motion travel, dialog focus and Escape, all three activities, saved journal stamps, and direct project links. YouTube’s public metadata endpoint resolved the supplied EV3 video as SITE 1101 Team Project 46. The portfolio preserves the supplied URL.
+The site uses relative asset paths and has no build step. Configure GitHub Pages to deploy the `main` branch from `/(root)`; see the repository [README](../README.md) for preview and publishing instructions.

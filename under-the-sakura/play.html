@@ -1,33 +1,145 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Play · Durru Isayeva</title><link rel="stylesheet" href="styles.css"><script defer src="data.js"></script><script defer src="site.js"></script><script defer src="world.js"></script><script defer src="game.js"></script></head>
-<body data-page="play"><header id="site-header"></header><main id="main">
-<section class="wrap play">
-  <div class="play-heading"><div><p class="eyebrow">✿ UNDER THE SAKURA</p><h1>The Garden</h1></div><button class="button ghost" id="journal">Garden Journal <span id="stamp-count">0/3</span></button></div>
-  <div class="mode-row" aria-label="Exploration mode"><button id="roam" aria-pressed="true">Free Roam</button><button id="tour" aria-pressed="false">Guided Tour</button></div>
-  <div class="game-layout">
-    <div class="viewport" id="viewport" tabindex="0" aria-label="Garden game. Use arrow keys or WASD to walk and Enter to interact.">
-      <canvas width="640" height="390" id="garden" aria-hidden="true"></canvas>
-      <div class="map-label"><span>✿</span> <span id="position-label">Sakura Courtyard</span></div>
-      <button class="button primary cue" id="cue" hidden>Interact <span aria-hidden="true">↵</span></button>
-    </div>
-    <aside class="game-sidebar">
-      <label for="stop-select">Garden stops</label><select id="stop-select"></select>
-      <div id="tour-panel" hidden>
-        <div class="scroll-guide" id="scroll-guide" tabindex="0" aria-label="Scroll to travel between garden stops"></div>
-        <button class="button primary" id="read-stop">Open this stop</button>
-        <div class="step-buttons"><button id="previous">← Previous</button><button id="next">Next →</button></div>
-      </div>
-      <div id="roam-panel">
-        <p class="game-help">Walk with WASD or arrow keys. Press Enter near a landmark.</p>
-        <div class="touch-controls">
-          <div class="dpad" aria-label="Direction controls">
-            <button data-dir="up" aria-label="Walk up">▲</button><button data-dir="left" aria-label="Walk left">◀</button><button data-dir="down" aria-label="Walk down">▼</button><button data-dir="right" aria-label="Walk right">▶</button>
-          </div>
-          <button id="touch-interact" class="button primary" disabled>Interact</button>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a pixel-art ADA University campus after dusk, find Buildings A–D and the E125 auditorium, solve three puzzles, and unlock Durru Isayeva’s achievements.">
+  <meta name="theme-color" content="#17121f">
+  <title>ADA Escape · Durru Isayeva</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="escape.css?v=8">
+  <script defer src="data.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="soundtrack.js"></script>
+  <script defer src="escape.js?v=8"></script>
+</head>
+<body data-page="play" class="escape-game">
+  <header id="site-header"></header>
+  <main id="main">
+    <section class="wrap escape-page" aria-labelledby="escape-title">
+      <header class="escape-heading">
+        <div>
+          <p class="eyebrow">A CAMPUS QUEST · ADA UNIVERSITY</p>
+          <h1 id="escape-title">ADA Escape</h1>
+          <p class="escape-lede">Three stations are still lit after dusk. Follow their signals, solve the puzzles, and unlock the south gate.</p>
         </div>
+        <div class="escape-heading-actions">
+          <a class="button ghost" id="escape-mode" href="?mode=after-hours">Play After Hours</a>
+          <button class="button primary" id="open-guide" type="button" aria-haspopup="dialog">Guide</button>
+          <button class="button ghost" id="restart-game" type="button">Start over</button>
+        </div>
+      </header>
+
+      <div class="escape-layout">
+        <section class="escape-map-panel" aria-label="Campus map">
+          <div class="map-heading"><span id="location-label">Campus entrance</span><span id="timer" aria-label="Optional elapsed time">00:00</span></div>
+          <div class="campus-radio" role="group" aria-label="Campus soundtrack">
+            <button type="button" id="music-toggle" aria-label="Play Lantern Walk" title="Play Lantern Walk"><span aria-hidden="true">▶</span></button>
+            <div class="track-info"><small>Campus soundtrack</small><strong>Lantern Walk</strong></div>
+            <label class="music-level">Volume <input id="music-volume" type="range" min="0" max="100" value="45" aria-label="Music volume"></label>
+            <span id="music-status" role="status" class="visually-hidden"></span>
+            <audio id="campus-music" src="assets/lantern-walk.mp3" loop preload="none"></audio>
+          </div>
+          <div class="escape-canvas-wrap">
+            <canvas id="campus-map" width="900" height="620" tabindex="0" aria-label="Open pixel-art campus with an outdoor ADA Gardens on the east side and a robot guide. Use WASD, arrow keys, or the touch pad to move, or click or tap the map to walk."></canvas>
+            <button class="map-cue" id="map-cue" type="button" hidden></button>
+          </div>
+          <p class="map-note" id="map-note">Click or tap the map to walk. Click Buildings A, C, or E to reach a station; click again when close to scan or open it.</p>
+          <div class="movement-controls">
+            <div class="touch-pad" role="group" aria-label="Touch movement controls">
+              <button type="button" data-move="up" aria-label="Move up">▲</button>
+              <button type="button" data-move="left" aria-label="Move left">◀</button>
+              <button type="button" data-move="down" aria-label="Move down">▼</button>
+              <button type="button" data-move="right" aria-label="Move right">▶</button>
+            </div>
+            <div class="game-actions" role="group" aria-label="Game actions">
+              <button type="button" id="run-button" class="button ghost" aria-label="Hold to run" aria-pressed="false"><kbd>B</kbd><span>Run</span></button>
+              <button type="button" id="guide-path-button" class="button ghost" aria-label="Show a 3-second route to the nearest station"><span>Path</span><kbd>G</kbd></button>
+              <button type="button" id="interact-button" class="button primary" data-label="Action" aria-label="Action" aria-keyshortcuts="Enter Space"><span class="action-key" aria-hidden="true">A</span><span>Action</span></button>
+            </div>
+          </div>
+          <p class="control-hint">Move: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows · Run: <kbd>Shift</kbd>/<kbd>B</kbd> · Scan: <kbd>E</kbd> · Action: <kbd>Enter</kbd>/<kbd>Space</kbd> · Path: <kbd>G</kbd> · Outfit: <kbd>C</kbd></p>
+        </section>
+
+        <aside class="escape-sidebar" aria-label="Escape progress">
+          <section class="objective-card">
+            <p class="eyebrow">CAMPUS SCANNING MISSION</p>
+            <h2 id="objective-title">Find your first station</h2>
+            <p id="objective-copy">Use the scanner to locate hidden stations. Solve three challenges in any order.</p>
+            <div class="objective-count"><span id="token-count">0</span><span aria-hidden="true"> / 3 TOKENS</span></div>
+          </section>
+          <section class="scanner-card" aria-labelledby="scanner-title">
+            <div class="scanner-header"><h2 id="scanner-title">Handheld scanner</h2><span class="scanner-led" aria-hidden="true"></span></div>
+            <p class="signal-reading" id="signal-reading">WEAK SIGNAL</p>
+            <div class="signal-meter" id="signal-meter" role="meter" aria-label="Scanner signal strength" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Weak signal">
+              <span></span><span></span><span></span>
+            </div>
+            <p class="scanner-bearing" id="scanner-bearing">Bearing: Southwest</p>
+            <p id="interference" role="status" hidden></p>
+            <p class="scanner-clue" id="scanner-clue">Follow the signal. Open Mission Log for campus clues.</p>
+            <div class="scanner-actions">
+              <button class="button primary" id="scan-button" type="button" disabled>Scan <kbd>E</kbd></button>
+              <button class="button ghost" id="mission-log" type="button">Mission log <span id="log-count">0/3</span></button>
+            </div>
+          </section>
+          <section class="prize-list" aria-labelledby="prize-heading">
+            <h2 id="prize-heading">Achievement prizes</h2>
+            <ul id="token-list"></ul>
+          </section>
+          <section class="legend-card">
+            <h2>Campus map</h2>
+            <ul>
+              <li><span class="legend-dot courtyard-dot"></span> ADA Gardens · outdoor east grounds</li>
+              <li><span class="legend-dot logic-dot"></span> Building E · E125 auditorium</li>
+              <li><span class="legend-dot teaching-dot"></span> Buildings A–D · campus landmarks</li>
+              <li><span class="legend-dot robotics-dot"></span> Student Center · Library · Welcome Center</li>
+              <li><span class="legend-dot teaching-dot"></span> Logic Lab · Teaching Studio · Robotics Lab</li>
+              <li><span class="legend-dot exit-dot"></span> Exit · south gate</li>
+            </ul>
+          </section>
+          <p class="sound-note">Play at your own pace. Your station progress is saved in this browser.</p>
+        </aside>
       </div>
-      <p id="garden-status" class="game-help" role="status"></p>
-    </aside>
-  </div>
-</section>
-<dialog id="game-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="close-dialog" aria-label="Close panel">×</button><div id="dialog-content"></div></dialog></main><footer id="site-footer"></footer></body></html>
+      <p class="escape-status" id="game-status" role="status" aria-live="polite">Explore campus and interact with a nearby station when the prompt appears.</p>
+      <div class="visually-hidden" id="map-description">The campus is an open outdoor map. ADA Gardens is on the east side, with Buildings A through D, Building E’s large E125 auditorium, the southwest Student Center and Library, and the Welcome Center on the central paths. Find three puzzle stations and leave through the south gate.</div>
+    </section>
+
+    <dialog class="escape-dialog" id="room-dialog" aria-labelledby="room-title">
+      <button class="close-dialog" type="button" data-close-room aria-label="Close room">×</button>
+      <div id="room-content"></div>
+    </dialog>
+    <dialog class="escape-dialog mission-dialog" id="mission-dialog" aria-labelledby="mission-title">
+      <button class="close-dialog" type="button" data-close-mission aria-label="Close mission log">×</button>
+      <div id="mission-content"></div>
+    </dialog>
+    <dialog class="escape-dialog guide-dialog" id="guide-dialog" aria-labelledby="guide-title">
+      <button class="close-dialog" type="button" data-close-guide aria-label="Close guide">×</button>
+      <p class="eyebrow">ADA ESCAPE · QUICK START</p>
+      <h2 id="guide-title">How to play</h2>
+      <p class="room-instructions">Explore the campus, find three hidden stations, and collect their access tokens. The clock records your time. You can explore for as long as you like.</p>
+      <p class="guide-log"><strong>Campus landmark:</strong> The Logic Lab challenge is at Building E’s large E125 auditorium. ADA Gardens is an outdoor green space east of the buildings. Buildings A–D, the southwest Student Center and Library, and the central Welcome Center help you orient yourself.</p>
+      <ol class="guide-steps">
+        <li><strong>Explore:</strong> Walk with WASD, arrow keys, or the touch pad, or click/tap a map point to walk there. Click Buildings A, C, or E to head to their puzzle stations.</li>
+        <li><strong>Scan:</strong> When a station is in range, press <kbd>E</kbd>, tap <strong>Scan</strong>, or click its building again to reveal it.</li>
+        <li><strong>Interact:</strong> After identifying a station, press <kbd>Enter</kbd>, tap its interaction button, or click its building again to open the puzzle.</li>
+        <li><strong>Solve:</strong> Complete the room puzzle. Use <strong>Hint</strong> if you need help, or <strong>Retry puzzle</strong> to try again.</li>
+        <li><strong>Escape:</strong> Visit the rooms in any order. Collect all three tokens, then follow the south path to the exit.</li>
+      </ol>
+      <div class="guide-signal"><strong>Movement helpers:</strong> Hold <kbd>Shift</kbd> or <kbd>B</kbd> to run. Press <kbd>G</kbd> or tap <strong>Path</strong> to show a safe route for three seconds; press <kbd>C</kbd> to switch Durru’s outfit. The robot guide follows you.</div>
+      <p class="guide-log"><strong>Action:</strong> Press <kbd>Enter</kbd>, <kbd>Space</kbd>, or tap <strong>A</strong> near a station or exit.</p>
+      <div class="guide-signal"><strong>Scanner readings:</strong> Weak means keep exploring; Medium means you’re getting closer; Strong means the station is nearby. The bearing and written clue work without color or sound.</div>
+      <p class="guide-log"><strong>Mission Log</strong> shows each station’s status, prize, project recap, and project links.</p>
+      <div class="dialog-actions"><button class="button primary" type="button" data-close-guide>Got it—let’s explore</button></div>
+    </dialog>
+    <dialog class="escape-dialog confirmation-dialog" id="restart-dialog" aria-labelledby="restart-title">
+      <h2 id="restart-title">Start a new escape?</h2>
+      <p>This clears your three tokens and elapsed time. Your portfolio achievements remain on the About page.</p>
+      <form method="dialog" class="dialog-actions">
+        <button class="button ghost" value="cancel">Keep playing</button>
+        <button class="button primary" id="confirm-restart" value="restart">Start over</button>
+      </form>
+    </dialog>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

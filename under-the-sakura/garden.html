@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Under the Sakura, Durru Isayeva’s interactive garden, with a guided tour and three coursework activities.">
+  <meta name="theme-color" content="#140B13">
+  <title>Under the Sakura · Durru Isayeva</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="soundtrack.js"></script>
+</head>
+<body data-page="play">
+  <header id="site-header"></header>
+  <main id="main" class="wrap play" aria-labelledby="garden-title">
+    <div class="play-heading">
+      <div>
+        <p class="eyebrow">DURRU ISAYEVA · INTERACTIVE GARDEN</p>
+        <h1 id="garden-title">Under the Sakura</h1>
+        <p class="lede">Wander through a garden, visit three coursework stops, and collect blossom stamps at your own pace.</p>
+      </div>
+      <p class="stamp-counter" aria-live="polite"><span id="stamp-count">0/3</span> blossoms</p>
+    </div>
+
+    <div class="mode-row" role="group" aria-label="Garden mode">
+      <button id="roam" type="button" aria-pressed="true">Free Roam</button>
+      <button id="tour" type="button" aria-pressed="false">Guided Tour</button>
+    </div>
+
+    <div class="game-layout">
+      <section class="garden-main" aria-label="Interactive garden">
+        <div class="viewport" id="viewport" tabindex="-1">
+          <canvas id="garden" width="640" height="390" tabindex="0" aria-label="Illustrated sakura garden. Use arrow keys or WASD to walk. Approach a stop to open its activity."></canvas>
+          <div class="map-label"><span aria-hidden="true">✿</span> <span id="position-label">Garden Path</span></div>
+          <button id="cue" class="cue button primary" type="button" hidden>Open nearby stop</button>
+        </div>
+        <p class="game-help" id="garden-instructions">Move with the arrow keys, WASD, or the on-screen directions. Approach a stop to open its project and activity.</p>
+        <div class="touch-controls">
+          <div class="dpad" role="group" aria-label="On-screen movement directions">
+            <button type="button" data-dir="up" aria-label="Move up">↑</button>
+            <button type="button" data-dir="left" aria-label="Move left">←</button>
+            <button type="button" data-dir="down" aria-label="Move down">↓</button>
+            <button type="button" data-dir="right" aria-label="Move right">→</button>
+          </div>
+          <button id="touch-interact" class="button primary" type="button" disabled>Open nearby stop</button>
+          <button id="journal" class="button ghost" type="button">Garden journal</button>
+        </div>
+      </section>
+
+      <aside class="game-sidebar" aria-label="Garden controls and soundtrack">
+        <label for="stop-select">Garden stop</label>
+        <select id="stop-select"></select>
+        <section id="roam-panel">
+          <p class="game-help">Free Roam: explore with the on-screen directions, arrow keys, or WASD. The bridge crosses the pond.</p>
+        </section>
+        <section id="tour-panel" hidden>
+          <p class="game-help">Guided Tour follows the garden path. Scroll the stops or use Previous and Next.</p>
+          <div id="scroll-guide" class="scroll-guide" tabindex="0" aria-label="Scroll to travel through the guided tour stops"></div>
+          <div class="step-buttons">
+            <button id="previous" type="button">Previous</button>
+            <button id="read-stop" type="button">Open this stop</button>
+            <button id="next" type="button">Next</button>
+          </div>
+        </section>
+        <div class="garden-radio" role="group" aria-label="Optional garden music">
+          <button type="button" id="music-toggle" aria-label="Play Lantern Walk" title="Play Lantern Walk"><span aria-hidden="true">▶</span></button>
+          <div class="track-info"><small>Optional soundtrack</small><strong>Lantern Walk</strong></div>
+          <label class="music-level">Volume <input id="music-volume" type="range" min="0" max="100" value="45" aria-label="Music volume"></label>
+          <span id="music-status" role="status" class="visually-hidden"></span>
+          <audio id="campus-music" src="assets/lantern-walk.mp3" loop preload="none"></audio>
+        </div>
+        <p class="game-help">Music is off until you choose Play.</p>
+      </aside>
+    </div>
+    <p id="garden-status" class="garden-status" role="status" aria-live="polite">Explore the garden and open a nearby stop when its cue appears.</p>
+  </main>
+  <footer id="site-footer"></footer>
+  <dialog id="game-dialog" aria-label="Garden stop">
+    <button id="close-dialog" class="close-dialog" type="button" aria-label="Close stop">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

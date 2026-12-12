@@ -1,40 +1,72 @@
-/* ===== EDIT THIS FILE: all of your CV content lives here. ===== */
+/* Shared CV content for the Starlight Path beacons and About page. */
 window.CV = {
-  name: "YOUR NAME",
-  tagline: "Write one honest line about yourself",
-  skipUrl: "about.html", // where "Skip game" sends people
+  name: "Durru Isayeva",
+  skipUrl: "about.html",
   zones: [
     {
       icon: "✦", title: "About", subtitle: "Who I am",
       blocks: [
-        { h: "Background", p: "TODO: where you are from, what you study, what pulled you towards IT." },
-        { h: "Qualifications", p: "TODO: courses, certificates, languages, awards." },
-        { h: "Activities", p: "TODO: clubs, volunteering, hobbies, anything outside this course." }
+        {
+          h: "Background",
+          p: "I’m a first-year Information Technologies student at ADA University, originally from Western Azerbaijan."
+        },
+        {
+          h: "Beyond the code",
+          p: "I'm passionate about artificial intelligence and esports, and I want to understand how the systems behind both of them work."
+        },
+        {
+          icon: "✎",
+          h: "Drawing",
+          p: "Drawing is how I switch off after a day of screens. I like sketching characters and scenes, and I enjoy designing the look of things I build."
+        },
+        {
+          icon: "▤",
+          h: "Books",
+          p: "I like reading books and getting lost in a good story. It's a quiet habit that balances all the time I spend coding."
+        },
+        {
+          icon: "✦",
+          h: "Star Wars",
+          p: "I like watching Star Wars. The Empire Strikes Back is my favorite film, and Yoda is my favorite character."
+        },
+        {
+          icon: "◈",
+          h: "The Lord of the Rings",
+          p: "I also love The Lord of the Rings. The Fellowship of the Ring is the film I come back to, and Samwise is my favorite character."
+        }
       ]
     },
     {
-      icon: "✧", title: "Skills", subtitle: "What I can do",
+      icon: "✧", title: "Skills", subtitle: "Programming languages",
       blocks: [
-        { h: "Technical", p: "TODO: e.g. HTML, CSS, JavaScript, Git, Python." },
-        { h: "Other", p: "TODO: teamwork, public speaking, design, whatever is true for you." }
+        {
+          h: "Programming languages",
+          items: ["SQL", "Python", "C++", "TypeScript"],
+          note: "TypeScript is the one I used in my EV3 robotics coursework. I'm building confidence in all of them through hands-on projects."
+        }
       ]
     },
     {
-      icon: "❖", title: "Projects", subtitle: "What I built",
+      icon: "❖", title: "Projects", subtitle: "Coursework projects",
       blocks: [
-        { h: "Project 1", p: "TODO: title and one real sentence about what you did." },
-        { h: "Project 2: Hour of Code", p: "TODO: what you made and what you learned." },
-        { h: "Project 3: Robotics", p: "TODO: what the robot did and your part in it." }
-      ],
-      links: [{ label: "Full projects page", url: "projects.html" }]
+        {
+          h: "Hour of AI / Hour of Code",
+          p: "I helped run an Hour of AI / Hour of Code session for 21 students at School No. 101."
+        },
+        {
+          h: "EV3 Robotics",
+          p: "Our team programmed an EV3 robot to follow a tape track using color and gyro sensors. I wrote and tested the initial EV3 program, added the robot’s beep, and filmed and edited footage of the build and test process."
+        },
+        {
+          h: "Logic Gates · SITE 1101",
+          p: "Our team built and verified NOT, AND, and OR logic gate circuits. I helped assemble and verify all three circuits with my team."
+        }
+      ]
     },
     {
-      icon: "☾", title: "Contact", subtitle: "Say hello",
-      blocks: [{ h: "Find me", p: "TODO: short note on how to reach you. Avoid publishing your email in plain text." }],
-      links: [
-        { label: "GitHub", url: "https://github.com/YOUR_USERNAME" },
-        { label: "LinkedIn", url: "https://www.linkedin.com/in/YOUR_PROFILE" }
-      ]
+      icon: "☾", title: "GitHub", subtitle: "Portfolio repository",
+      blocks: [],
+      links: [{ label: "GitHub repository", url: "https://github.com/disayeva/Disayeva.github.io" }]
     }
   ]
 };

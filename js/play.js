@@ -143,7 +143,16 @@
     if (locked) {
       c.appendChild(el('p', '', 'This beacon wakes up after you light the About, Skills and Projects beacons.'));
     } else {
-      z.blocks.forEach(b => { c.appendChild(el('h3', '', b.h)); c.appendChild(el('p', '', b.p)); });
+      z.blocks.forEach(b => {
+        c.appendChild(el('h3', '', (b.icon ? b.icon + ' ' : '') + b.h));
+        if (b.items) {
+          const list = el('ul', 'beacon-languages');
+          b.items.forEach(item => list.appendChild(el('li', '', item)));
+          c.appendChild(list);
+        }
+        if (b.p) c.appendChild(el('p', '', b.p));
+        if (b.note) c.appendChild(el('p', 'beacon-note', b.note));
+      });
       if (z.links) {
         const row = el('div', 'links');
         z.links.forEach(l => { const a = el('a', '', l.label); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a); });
